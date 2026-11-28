@@ -1,0 +1,73 @@
+{
+  "manifestVersion": 2,
+  "id": "antigravity-limits",
+  "name": "Antigravity Limits",
+  "version": "0.1.0",
+  "description": "Shows Antigravity Gemini and Claude/GPT remaining 5-hour and weekly quota limits in Orca's footer status bar.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "statusBarItems": [
+      {
+        "id": "gemini",
+        "text": "G: …",
+        "tone": "neutral",
+        "tooltip": "Antigravity Gemini Models quota — click to refresh",
+        "command": "antigravity-limits.refresh"
+      },
+      {
+        "id": "claude",
+        "text": "C: …",
+        "tone": "neutral",
+        "tooltip": "Antigravity Claude & GPT Models quota — click to refresh",
+        "command": "antigravity-limits.refresh"
+      }
+    ],
+    "commands": [
+      {
+        "id": "antigravity-limits.refresh",
+        "title": "Antigravity Limits: Refresh Quota"
+      }
+    ],
+    "panels": [
+      {
+        "id": "antigravity-limits",
+        "title": "Antigravity Limits",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "pollIntervalSec",
+        "title": "Poll interval (seconds)",
+        "description": "How often to check Antigravity quota via `agy -p /usage --output-format json` (uses 0 tokens).",
+        "type": "integer",
+        "default": 120,
+        "minimum": 30,
+        "maximum": 3600
+      },
+      {
+        "key": "agyPath",
+        "title": "Custom agy binary path",
+        "description": "Optional full path to the `agy` CLI binary. Leave empty to auto-detect (~/.local/bin/agy, Homebrew, PATH).",
+        "type": "string",
+        "default": "",
+        "placeholder": "/Users/you/.local/bin/agy"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
